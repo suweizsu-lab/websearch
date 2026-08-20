@@ -1,0 +1,42 @@
+{
+  "name": "xunji-search",
+  "version": "1.1.0",
+  "description": "支持全局快捷键呼出的 Windows 聚合搜索工具",
+  "main": "main.cjs",
+  "author": "Xunji",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "43.4.1",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.xunji.search",
+    "productName": "寻迹",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "main.cjs",
+      "preload.cjs",
+      "assets/icon.png"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "寻迹-聚合搜索-${version}.exe"
+    }
+  }
+}

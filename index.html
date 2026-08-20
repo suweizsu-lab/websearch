@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;" />
+    <title>寻迹 · 快捷搜索</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="window-shell">
+      <header class="titlebar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M8.5 8.5h10a5 5 0 0 1 5 5 5 5 0 0 1-5 5H14"/><path d="m17 14-4.5 4.5L17 23"/></svg>
+          </span>
+          <span data-i18n="appName">寻迹</span>
+          <small data-i18n="brandSubtitle">快捷搜索</small>
+        </div>
+        <div class="window-actions">
+          <button id="settingsButton" type="button" aria-label="设置" title="设置">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.12 2.12-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V20.3h-3v-.09a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06-2.12-2.12.06-.06A1.7 1.7 0 0 0 7.08 15a1.7 1.7 0 0 0-1.55-1H5.4v-3h.13a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.12-2.12.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1-1.55V4.7h3v.09a1.7 1.7 0 0 0 1 1.55A1.7 1.7 0 0 0 17.62 6l.06-.06 2.12 2.12-.06.06A1.7 1.7 0 0 0 19.4 10a1.7 1.7 0 0 0 1.55 1h.13v3h-.13a1.7 1.7 0 0 0-1.55 1Z"/></svg>
+          </button>
+          <button id="hideButton" type="button" aria-label="隐藏" title="隐藏到托盘"><svg viewBox="0 0 20 20"><path d="M4 10h12"/></svg></button>
+          <button id="closeButton" class="close" type="button" aria-label="退出" title="退出应用"><svg viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+        </div>
+      </header>
+
+      <section class="search-view" id="searchView">
+        <div class="headline">
+          <span class="eyebrow"><i></i><span data-i18n="eyebrow">SEARCH ANYWHERE</span></span>
+          <h1 data-i18n="headline">此刻，想找什么？</h1>
+          <p data-i18n="tagline">选择一个入口，然后出发。</p>
+        </div>
+        <form id="searchForm" autocomplete="off">
+          <div class="engine-selector">
+            <button class="arrow" id="prevEngine" type="button" aria-label="上一个搜索引擎"><svg viewBox="0 0 20 20"><path d="m12.5 15-5-5 5-5"/></svg></button>
+            <div class="engine-track" id="engineTrack" role="listbox" aria-label="搜索引擎"></div>
+            <button class="arrow" id="nextEngine" type="button" aria-label="下一个搜索引擎"><svg viewBox="0 0 20 20"><path d="m7.5 5 5 5-5 5"/></svg></button>
+          </div>
+          <div class="input-box">
+            <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <label class="sr-only" for="searchInput" data-i18n="searchKeyword">搜索关键词</label>
+            <input id="searchInput" type="search" placeholder="输入关键词…" spellcheck="false" autofocus />
+            <button class="search-button" type="submit"><span data-i18n="search">搜索</span><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+          </div>
+        </form>
+        <div class="key-hints">
+          <span><kbd>←</kbd><kbd>→</kbd> <b data-i18n="switchEngine">切换引擎</b></span><i></i>
+          <span><kbd>Enter</kbd> <b data-i18n="searchAndHide">搜索并隐藏</b></span><i></i>
+          <span><kbd>Esc</kbd> <b data-i18n="hideWindow">隐藏窗口</b></span>
+        </div>
+      </section>
+
+      <section class="settings-view" id="settingsView" hidden>
+        <div class="settings-heading">
+          <button id="backButton" type="button" aria-label="返回"><svg viewBox="0 0 20 20"><path d="m12.5 15-5-5 5-5"/></svg></button>
+          <div><span>SETTINGS</span><h2 data-i18n="settings">偏好设置</h2></div>
+        </div>
+        <div class="settings-scroll">
+          <div class="setting-card">
+            <div class="setting-copy"><strong data-i18n="language">界面语言</strong><p data-i18n="languageDesc">选择应用显示语言。</p></div>
+            <select id="languageSelect" class="language-select">
+              <option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option>
+            </select>
+          </div>
+          <div class="setting-card">
+            <div class="setting-copy"><strong data-i18n="globalHotkey">全局唤起快捷键</strong><p data-i18n="globalHotkeyDesc">无论正在使用哪个软件，都能立即呼出。</p></div>
+            <button class="hotkey-recorder" id="hotkeyRecorder" type="button"><span id="hotkeyDisplay">Ctrl + Alt + Space</span><small data-i18n="clickToChange">点击修改</small></button>
+          </div>
+          <div class="setting-card">
+            <div class="setting-copy"><strong data-i18n="launchAtLogin">开机自动启动</strong><p data-i18n="launchAtLoginDesc">登录 Windows 后在后台等待呼出。</p></div>
+            <label class="switch"><input id="launchAtLogin" type="checkbox"/><span></span></label>
+          </div>
+
+          <div class="custom-heading">
+            <div><strong data-i18n="customEngines">自定义搜索引擎</strong><p data-i18n="customEnginesDesc">添加任何支持 URL 查询的网站。</p></div>
+            <button id="addEngineButton" type="button"><span>＋</span><b data-i18n="addEngine">添加引擎</b></button>
+          </div>
+          <div class="custom-engine-list" id="customEngineList"></div>
+          <div class="settings-note"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.5v.2"/></svg><span data-i18n="trayNote">关闭窗口不会退出应用，可通过系统托盘彻底退出。</span></div>
+        </div>
+      </section>
+
+      <div class="status-bar"><span class="status-dot"></span><span data-i18n="ready">快捷搜索已就绪</span><span class="status-spacer"></span><span id="shortcutHint"></span></div>
+    </main>
+
+    <dialog id="engineDialog" class="engine-dialog">
+      <form id="engineForm" method="dialog">
+        <div class="dialog-title"><div><span>CUSTOM ENGINE</span><h3 id="engineDialogTitle">添加搜索引擎</h3></div><button id="cancelEngineX" type="button">×</button></div>
+        <input id="engineId" type="hidden" />
+        <label><span data-i18n="engineName">名称</span><input id="engineName" maxlength="30" required placeholder="例如：Wikipedia" /></label>
+        <label><span data-i18n="engineUrl">搜索网址模板</span><input id="engineUrl" type="text" inputmode="url" maxlength="500" required placeholder="https://example.com/search?q={query}" /><small data-i18n="engineUrlHelp">使用 {query} 表示搜索关键词</small></label>
+        <div class="field-row">
+          <label><span data-i18n="engineShort">简称</span><input id="engineShort" maxlength="2" required placeholder="W" /></label>
+          <label><span data-i18n="engineColor">颜色</span><input id="engineColor" type="color" value="#6b5dd3" /></label>
+        </div>
+        <div class="dialog-actions"><button id="cancelEngine" type="button" data-i18n="cancel">取消</button><button class="primary" type="submit" data-i18n="save">保存</button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
